@@ -1,0 +1,9 @@
+build/
+.cache/
+.vscode/
+.DS_Store
+compile_commands.json
+*.o
+*.a
+*.dylib
+*.so

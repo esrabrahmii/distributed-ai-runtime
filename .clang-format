@@ -1,0 +1,22 @@
+---
+BasedOnStyle: Google
+ColumnLimit: 100
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -1
+PointerAlignment: Left
+DerivePointerAlignment: false
+NamespaceIndentation: None
+AllowShortFunctionsOnASingleLine: Inline
+SortIncludes: true
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<.*\.h>$'
+    Priority: 1
+  - Regex: '^<.*>$'
+    Priority: 2
+  - Regex: '^"airt/'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
