@@ -14,19 +14,14 @@ A from-scratch C++ reimplementation of the building blocks behind real ML system
   <img src="demo-images/image%20copy%204.png" width="700" alt="Benchmark output" />
 </p>
 
-## Status
+## How it works
 
-🟢 **Phases 0–7 shipped.** 73 unit tests · single-process + parallel + distributed + JIT execution · LLVM 22 ORC integration.
-
-| Phase | What it adds | State |
-|---|---|---|
-| 0 | CMake + Tensor + ops + tests + CI | ✅ |
-| 1–2 | Op DAG + graph builder + sequential executor | ✅ |
-| 3–4 | Thread pool + work-stealing + parallel scheduling | ✅ |
-| 4–5 | Custom serialization + mmap-backed KV store + checkpoints | ✅ |
-| 5–7 | Custom TCP RPC + multi-process distributed execution | ✅ |
-| 7–10 | LLVM ORC JIT + Linear+ReLU op fusion | ✅ |
-| 10–12 | Benchmark suite + plots + recorded demo | next |
+- **Op DAG + graph builder** — neural networks expressed as a directed acyclic graph of typed ops (matmul, elementwise, activations). A topological-order scheduler runs the graph sequentially or in parallel.
+- **Work-stealing thread pool** — per-worker deques with lock-free push/pop on the owner side; idle workers steal from the back of others' deques to keep cores hot.
+- **Custom binary tensor serialization** — fixed header (magic + shape + dtype) followed by raw bytes; zero-copy load via `mmap` into the KV store for fast checkpoint resume.
+- **TCP RPC layer** — hand-written length-prefixed framing over plain sockets; workers register, the coordinator dispatches subgraphs, results stream back.
+- **LLVM 22 ORC JIT** — at runtime, fused patterns like `Linear → ReLU` are lowered to a single LLVM IR module, compiled, and swapped into the graph in place of the two ops.
+- 73 GoogleTest unit tests across all subsystems; CI runs the full suite on macOS + Linux on every push.
 
 ## Build
 
