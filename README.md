@@ -2,6 +2,18 @@
 
 > A mini distributed AI runtime in modern C++ — neural-graph execution, RPC networking, thread-pool scheduling, custom tensor serialization, mmap-backed KV store, and an LLVM-based JIT for op fusion.
 
+A from-scratch C++ reimplementation of the building blocks behind real ML systems (PyTorch, TensorRT, vLLM, Apache TVM) — built to demonstrate systems-level ML infrastructure engineering end-to-end.
+
+## Demo
+
+<p align="center">
+  <img src="demo-images/image.png" width="700" alt="Runtime overview" /><br/>
+  <img src="demo-images/image%20copy.png" width="700" alt="Parallel execution" /><br/>
+  <img src="demo-images/image%20copy%202.png" width="700" alt="Distributed RPC" /><br/>
+  <img src="demo-images/image%20copy%203.png" width="700" alt="JIT op fusion" /><br/>
+  <img src="demo-images/image%20copy%204.png" width="700" alt="Benchmark output" />
+</p>
+
 ## Status
 
 🟢 **Phases 0–7 shipped.** 73 unit tests · single-process + parallel + distributed + JIT execution · LLVM 22 ORC integration.
