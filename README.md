@@ -14,6 +14,9 @@ A from-scratch C++ reimplementation of the building blocks behind real ML system
   <img src="demo-images/image%20copy%204.png" width="700" alt="Benchmark output" />
 </p>
 
+<img width="813" height="648" alt="image" src="https://github.com/user-attachments/assets/74436ef8-3031-4d4c-8ae1-c618e9b5dda3" />
+
+
 ## How it works
 
 - **Op DAG + graph builder** — neural networks expressed as a directed acyclic graph of typed ops (matmul, elementwise, activations). A topological-order scheduler runs the graph sequentially or in parallel.
